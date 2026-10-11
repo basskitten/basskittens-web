@@ -84,8 +84,7 @@
 <figure class="shot">
 <img src="../../images/decision-ring.png" alt="The decision ring" width="163" height="52">
 </figure>
-<p>Each track has a decision countdown timer indicated by the ring next to the play dot in the above figure.
-When the timer ends, the track makes a <strong>decision</strong>, then starts another timer with a random duration
+<p>A circular countdown ring next to each track's play indicator displays the time remaining until its next decision. When the timer ends, the track makes a <strong>decision</strong>, then starts another timer with a random duration
 from 15 to 120 seconds. The Conductor's <strong>Chaos</strong> setting makes the times shorter.
 <a href="../conductor/index.html#hold">Hold</a> stops all the timers.</p>
 <p>At each decision point, the track makes three choices:</p>
@@ -95,14 +94,14 @@ from 15 to 120 seconds. The Conductor's <strong>Chaos</strong> setting makes the
 <li><strong>What to change.</strong> When the track decides to change the sound, it selects new values for some or all of the parameters that are set to <strong>Auto</strong>. Higher <strong>Chaos</strong> makes it change more of them.
 A track will never change a parameter that is set to Manual. At a change, the track can also make a new sequencer pattern, LFO shape or envelope time. To keep the pattern, use <a href="#lock-notes">Lock Notes</a>.</li>
 </ol>
-<p>Changing generator, patch or play mode starts a crossfade to the new setting. A change of a continuous value, for example filter cutoff frequency, glides to the new value.</p>
-<p>When you edit a track, it starts to play at once, so you can hear the edit.</p>
+<p>Changing generator, patch or play mode starts a crossfade to the new setting. Continuous parameters, such as filter cutoff, glide smoothly to their new values.</p>
+<p>Editing any track parameter immediately forces it to play, allowing you to audition changes in real time.</p>
 <h2>Track strips</h2>
 <figure class="shot">
 <img src="../../images/track-strips.png" alt="One track strip" width="1344" height="254">
 </figure>
 <p>Each track has a strip. Click the top of a strip to select the track and show it in the detail panel. The selected strip has a colored border.</p>
-<p>Click the top of the selected strip again to make a decision for the track now.
+<p>Click the top of a selected strip a second time to force an immediate decision point.
 The track selects new values for all of its <strong>Auto</strong> parameters. FM tracks get new patches.
 <strong>Manual</strong> parameters do not change.
 The sound crossfades to the new choices, and the decision ring starts over with a new timer.
@@ -179,8 +178,8 @@ in three sections: <strong>Source</strong>, <strong>Filter &amp; LFO</strong> an
 Click the magnifying glass icon next to the section title
 to view the section’s parameters in a larger format in the center of the window.</p>
 <ul>
-<li>An <strong>Auto</strong> parameter has a gray label and a bar or label showing the current value.</li>
-<li>Click the parameter name or bar to change the parameter to <strong>Manual</strong>. The name becomes amber, and a slider or a menu shows. Edit the value.</li>
+<li>An <strong>Auto</strong> parameter has a gray label and a bar, knob or label showing the current value.</li>
+<li>Click the parameter name, bar or knob to change the parameter to <strong>Manual</strong>. The name becomes amber, and a slider, knob or menu lets you edit the value. Drag a knob up or right to increase the value.</li>
 <li>Click the amber name label to change the parameter back to <strong>Auto</strong>.</li>
 </ul>
 <p>At the top of the panel:</p>
@@ -194,7 +193,7 @@ to view the section’s parameters in a larger format in the center of the windo
 <tbody>
 <tr>
 <td>Awake</td>
-<td>The track never rests. The conductor cannot fade it out. It can be disabled by setting the track count in the Conductor below the track's number.</td>
+<td>The track never rests. The conductor cannot fade it out. It can be disabled by setting the track count in the Conductor below the track's number, or by muting it.</td>
 </tr>
 <tr>
 <td>Manual</td>
@@ -212,7 +211,7 @@ to view the section’s parameters in a larger format in the center of the windo
 The four timbre parameters below <strong>Generator</strong> have different functions for each generator.</p>
 <h3>How the mood shapes the sound</h3>
 <p>At a decision point, a track can select new timbre values.
-The value of the <strong>Dissonant ↔ Melodic</strong> axis at that time influences the parameter changes.
+The value of the <strong>Melodic ↔ Dissonant</strong> axis at that time influences the parameter changes.
 Each slot has the same rule for all generators:</p>
 <table>
 <thead>
@@ -262,7 +261,7 @@ Each slot has the same rule for all generators:</p>
 </tr>
 <tr>
 <td>B: Crackle</td>
-<td>From continuous noise (0) to only sparse clicks and pops (1).</td>
+<td>From continuous noise (0) to sparse clicks and pops (1).</td>
 </tr>
 <tr>
 <td>C, D</td>
@@ -270,7 +269,7 @@ Each slot has the same rule for all generators:</p>
 </tr>
 </tbody>
 </table>
-<p>Noise has a pitch. The filter follows the note, so the noise can play a melody. See also Quiet Noise in <a href="../preset-output/index.html">Preset &amp; Output</a>.</p>
+<p>Noise has a pitch. The filter follows the note, so the noise can play a melody. See also <strong>Quiet Noise</strong> in <a href="../preset-output/index.html">Preset &amp; Output</a>.</p>
 <h3>Analog</h3>
 <p>Two oscillators, with FM from oscillator 2 to oscillator 1, and ring modulation.</p>
 <table>
@@ -328,7 +327,7 @@ Each slot has the same rule for all generators:</p>
 </tbody>
 </table>
 <h3>FM</h3>
-<p>A six-operator FM voice, as on a DX7. The patch comes from the <a href="../fm-patches/index.html">FM Patches</a> panel. When the track selects a new generator, it gets a new patch. To keep a patch, set Generator to Manual.</p>
+<p>A six-operator FM voice, as on a DX7. The patch comes from the <a href="../fm-patches/index.html">FM Patches</a> panel. When the track selects a new generator, it gets a new patch. To keep a patch, use <a href="#lock-patch">Lock Patch</a>, or set Generator to Manual.</p>
 <table>
 <thead>
 <tr>
@@ -370,6 +369,10 @@ Each slot has the same rule for all generators:</p>
 <td>Low-pass or High-pass.</td>
 </tr>
 <tr>
+<td>LFO Shape</td>
+<td>Sine, Triangle, Square, S&amp;H (a new random value for each cycle) or Pattern.</td>
+</tr>
+<tr>
 <td>Cutoff</td>
 <td>The cutoff frequency, from 20 Hz to 16 kHz.</td>
 </tr>
@@ -379,7 +382,7 @@ Each slot has the same rule for all generators:</p>
 </tr>
 <tr>
 <td>LFO Rate</td>
-<td>From 0.01 Hz (100 seconds for one cycle) to 12 Hz.</td>
+<td>From 0.01 Hz (100 seconds for one cycle) to 12 Hz. When <strong>Sync</strong> is selected, a note value from 8 bars to 1/32.</td>
 </tr>
 <tr>
 <td>LFO Depth</td>
@@ -387,7 +390,14 @@ Each slot has the same rule for all generators:</p>
 </tr>
 </tbody>
 </table>
-<p>At each change, the track also selects an LFO shape (sine, triangle, sample and hold, or smooth random) and how much each note opens the filter. You cannot see these choices.</p>
+<p><strong>Pattern</strong> is a loop of 16 random steps, with one step for each LFO cycle. Each time that LFO Shape changes to Pattern, the track makes a new loop. To get a different loop, select a different shape, then select Pattern again.</p>
+<p>At each decision, the track also randomly assigns filter envelope depth (an internal, automated parameter).</p>
+<h3>Sync</h3>
+<p>Select <strong>Sync</strong> (at the right of the <strong>Filter &amp; LFO</strong> heading) to make the LFO follow the tempo. The <strong>LFO Rate</strong> knob then shows a note value for one LFO cycle, from 8 bars to 1/32. With the <strong>Align</strong> and <strong>Play/Stop</strong> host transport settings, the LFO aligns to the host beat when the transport starts or moves. When <strong>Sync</strong> is cleared, the LFO uses its rate in Hz again. The track keeps a value for each setting, and in Auto it selects both.</p>
+<h3>Smooth</h3>
+<p>When <strong>Smooth</strong> (at the right of the <strong>Filter &amp; LFO</strong> heading) is selected, a change to Cutoff, Resonance or LFO Depth glides to the new value. Parameter smoothing follows an exponential curve, moving quickly at first and tapering off as it reaches the target. At each change, the track selects a new glide time between 0.5 and 6 seconds. Times longer than 1 second occur only when the mood is less chaotic.</p>
+<p>Clear <strong>Smooth</strong> to apply changes immediately. For example, use this when stepped automation from a DAW must give hard steps.</p>
+<p><strong>Smooth</strong> has an effect only on the values of the three parameters. The LFO, the filter envelope of each note and the key tracking move the cutoff without a glide. Thus Square, S&amp;H and Pattern always give hard steps. The timbre parameters always glide.</p>
 <h2>Sequence</h2>
 <table>
 <thead>
@@ -461,17 +471,32 @@ Each slot has the same rule for all generators:</p>
 <td>On 1</td>
 <td>Only step 1 plays. The other steps are rests. This gives a slow, regular pulse.</td>
 </tr>
+<tr>
+<td>S&amp;H Up/Down</td>
+<td>A sample and hold on a slow up-then-down shape. At each step, the note comes from the position of the shape at that time. The shape has its own length (2 to 37 steps), which is not the same as the pattern length, so the notes move across the pitch range in jumps and the pattern drifts from cycle to cycle. There are no rests.</td>
+</tr>
+<tr>
+<td>S&amp;H Up</td>
+<td>As S&amp;H Up/Down, with a shape that goes up, then starts again.</td>
+</tr>
+<tr>
+<td>S&amp;H Down</td>
+<td>As S&amp;H Up/Down, with a shape that goes down, then starts again.</td>
+</tr>
 </tbody>
 </table>
-<p>Some steps in a pattern are rests. Busy moods give fewer rests. The first step always plays.</p>
+<p>In all types except the S&amp;H types, some steps in a pattern are rests. Busy moods give fewer rests. The first step always plays.</p>
 <h3>Lock Notes</h3>
-<p>Select <strong>Lock Notes</strong> (at the right of the <strong>Sequence</strong> heading) to keep the notes of the track. Decisions, a click on the selected strip, and <strong>New Seed</strong> do not change these items:</p>
+<p>Select <strong>Lock Notes</strong> (at the right of the <strong>Sequence</strong> heading) to keep the notes of the track. These settings remain locked across decision points, manual strip clicks, and seed regenerations:</p>
 <ul>
 <li>The sequencer pattern: its notes, rests, and step lengths.</li>
 <li>The octave of the sequence.</li>
 <li>The note and octave of a drone.</li>
 </ul>
 <p>The other parameters that are set to <strong>Auto</strong> continue to change. A <strong>Mutating</strong> pattern also continues to change a little at the end of some cycles. To stop all changes on all tracks, use <a href="../conductor/index.html#hold">Hold</a>.</p>
+<h3>Lock Patch</h3>
+<p>Select <strong>Lock Patch</strong> (at the right of the <strong>Source</strong> heading) to keep the FM patch that the track plays now. This option is visible only when the track's generator is set to FM. Decisions, a click on the selected strip, and <strong>New Seed</strong> do not change the patch. <strong>Lock Patch</strong> also keeps a patch that you clear in the <strong>Edit</strong> list of the <a href="../fm-patches/index.html">FM Patches</a> panel, or a patch from a bank that you remove.</p>
+<p>If the track changes to a different generator, it plays the locked patch when it changes back to FM. Presets save the locked patch. See <a href="../fm-patches/index.html#patches-in-presets">Patches in presets</a>.</p>
 <div class="tip"><strong>Polyrhythms</strong>Each track has its own Steps and Division. For example, a 7-step pattern at 1/16 and an 11-step pattern at 1/8T come back together only after a long time. Use different lengths on each track to hear patterns that shift against each other.</div>
 
     </main>

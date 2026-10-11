@@ -84,13 +84,13 @@
 </figure>
 <p>The conductor sets the overall mood of the composition, but doesn't make any sound on its own. It chooses values for each of its three axes, then the tracks use these values to guide their own decisions. The conductor can also adjust the effects (see <a href="../effects/index.html#reverb">Motion</a>) and, if you let it, select the tuning.</p>
 <h2>The three axes</h2>
-<p>The values of the three conductor sliders impact the system as follows:</p>
+<p>Each axis shapes track and effect behavior across its range:</p>
 <table>
 <thead>
 <tr>
 <th>Axis</th>
-<th>Low end</th>
-<th>High end</th>
+<th>Left end</th>
+<th>Right end</th>
 </tr>
 </thead>
 <tbody>
@@ -105,9 +105,9 @@
 <td>More tracks play. More sequences. Fast step divisions. More notes in each pattern. Brighter filters.</td>
 </tr>
 <tr>
-<td>Dissonant ↔ Melodic</td>
-<td>More Noise tracks. Inharmonic timbres: inharmonic oscillator ratios and wavetable banks, more ring modulation, warp, and feedback. See <a href="../tracks/index.html#how-the-mood-shapes-the-sound">How the mood shapes the sound</a>. More wrong notes and more detune. Ratio sets with high prime limits.</td>
+<td>Melodic ↔ Dissonant</td>
 <td>Consonant timbres. Scale notes and simple ratios. Less detune. More notes on the root.</td>
+<td>More Noise tracks. Inharmonic timbres: inharmonic oscillator ratios and wavetable banks, more ring modulation, warp, and feedback. See <a href="../tracks/index.html#how-the-mood-shapes-the-sound">How the mood shapes the sound</a>. More wrong notes and more detune. Ratio sets with high prime limits.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@
 <h2>Auto mode</h2>
 <p>Use the <strong>Auto</strong> switch at the top of the Conductor panel to decide who’s in control.</p>
 <ul>
-<li><strong>Auto on.</strong> The conductor moves the axes by itself. Each axis wanders slowly. At random times (from 30 seconds to 3 minutes) the conductor selects a new target mood, and the axes glide to it over some minutes.</li>
+<li><strong>Auto on.</strong> The conductor moves the axes by itself. Each axis wanders slowly. At random times (from 30 seconds to 3 minutes) the conductor selects a new target mood, and the axes glide to it over several minutes.</li>
 <li><strong>Auto off.</strong> The axis bars become user-controllable sliders. They no longer move on their own.</li>
 </ul>
 <p><strong>Auto Speed</strong> (0.25× to 4×) sets how fast the conductor moves in Auto mode. At 0.5×, the moods last twice as long. This control has no effect when Auto is off.</p>
@@ -130,7 +130,15 @@
 <li>You can edit the tracks, mixer, and effects as usual.</li>
 </ul>
 <p>Click <strong>Hold</strong> again to release it. The conductor and decision timers continue from where they stopped.</p>
-<div class="note"><strong>Note</strong>Hold is saved in presets and in your DAW project, and a DAW can automate it. An <a href="../export/index.html">export</a> uses the Hold setting from the start of the seed. Thus, an export with Hold on keeps the first choices of the seed for its entire duration.</div>
+<div class="note"><strong>Note</strong>Hold is saved in presets and in your DAW project, and a DAW can automate it. An <a href="../export/index.html">export</a> uses the Hold setting from the start of the seed. An export with Hold enabled keeps the first choices of the seed for its entire duration.</div>
+<h2>Chill Mode</h2>
+<p>Select the <strong>Chill Mode</strong> checkbox, at the bottom of the Conductor panel, to keep the composition calm. Chill Mode keeps each axis on its calm half: from Order to the midpoint, from Sparse to the midpoint, and from Melodic to the midpoint. The axes still move, so the music still changes.</p>
+<ul>
+<li><strong>Auto on.</strong> The conductor continues to select new target moods, but only on the calm half of each axis. Target moods still vary dynamically, but values remain constrained between the minimum and the midpoint.</li>
+<li><strong>Auto off.</strong> The sliders continue to use their full range, but no axis goes past the midpoint.</li>
+</ul>
+<p>When you turn Chill Mode on, the axes glide to the calm half over a few seconds, so the sound does not jump.</p>
+<div class="note"><strong>Note</strong>Chill Mode is saved in presets and in your DAW project, and a DAW can automate it. While <strong>Hold</strong> is on, a change to Chill Mode has no effect until you release <strong>Hold</strong>.</div>
 <h2>Tracks</h2>
 <p>The <strong>Tracks</strong> menu (1 to 8) sets how many tracks can play. For example, a value of 4 means that tracks 1–4 play and tracks 5–8 are silent.</p>
 <ul>

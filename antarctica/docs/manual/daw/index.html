@@ -92,7 +92,7 @@
 <tbody>
 <tr>
 <td>Free</td>
-<td>Antarctica uses only the tempo of the host. It plays all the time, also when the host is stopped.</td>
+<td>Antarctica follows the host tempo, but plays continuously even when DAW playback is stopped.</td>
 </tr>
 <tr>
 <td>Align</td>
@@ -100,12 +100,12 @@
 </tr>
 <tr>
 <td>Play/Stop</td>
-<td>The default. As Align, and Antarctica plays only while the host plays. At each start, it restarts from the seed, so the same play gives the same music.</td>
+<td>Beats align to host position, and playback occurs only while the DAW transport is running. Starting playback resets the seed to the beginning, ensuring reproducible results on every pass. This is the default setting.</td>
 </tr>
 </tbody>
 </table>
 <h2>MIDI</h2>
-<p>Antarctica does not need MIDI. When it gets a MIDI note, that note becomes the root. The root does not change back when the note stops.</p>
+<p>Antarctica generates notes internally and does not require MIDI input. However, incoming MIDI notes will transpose the current root note, which persists after note release.</p>
 <h2>Automation</h2>
 <p>The DAW can automate all parameters, in groups: Global, Conductor, Reverb, Delay, and Track 1–8. An automated generative parameter has an effect only when it is in Manual.</p>
 

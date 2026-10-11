@@ -93,11 +93,11 @@
 <tbody>
 <tr>
 <td>Source</td>
-<td><strong>Generated</strong> (the default): each track makes a new patch when it needs one, for the mood at that time. See <a href="#generated-patches">Generated patches</a>.<br><strong>Imported</strong>: the tracks use patches from the DX7 bank that you import.<br><strong>Both</strong>: the tracks use the two types.</td>
+<td><strong>Generated</strong> (the default): each track makes a new patch when it needs one, for the mood at that time. See <a href="#generated-patches">Generated patches</a>.<br><strong>Imported</strong>: the tracks use patches from the DX7 bank that you import.<br><strong>Both</strong>: tracks draw from both generated and imported patches.</td>
 </tr>
 <tr>
 <td>Bypass Filter</td>
-<td>When this checkbox is enabled, FM tracks do not use the track filter. The FM envelopes shape the brightness of the sound, as on a DX7. When this is on, the Filter &amp; LFO section of an FM track is disabled.</td>
+<td>Bypasses the track filter and disables the Filter &amp; LFO section. Timbre is shaped entirely by the FM operator envelopes, matching traditional DX7 behavior.</td>
 </tr>
 <tr>
 <td>Import DX7 Bank…</td>
@@ -111,12 +111,12 @@
 </table>
 <p>If you change the <strong>Source</strong> setting, each FM track changes to a patch of the new type at its next decision point. The current patch continues to play until then.</p>
 <p>The imported bank and its checkbox settings are saved in presets and in your DAW project. When you import a new bank, all its patches are selected.</p>
-<div class="note"><strong>DX7 compatibility</strong>Antarctica uses the algorithms, operator levels, frequency ratios, fixed frequencies, detune, feedback, and envelopes of each patch. It does not use keyboard scaling, velocity, the patch LFO, pitch envelope or oscillator key sync. Thus an imported patch may sound different from the original.</div>
+<div class="note"><strong>DX7 compatibility</strong>Antarctica uses the algorithms, operator levels, frequency ratios, fixed frequencies, detune, feedback, and envelopes of each patch. It does not use keyboard scaling, velocity, the patch LFO, pitch envelope or oscillator key sync. As a result, imported patches may sound subtly different from the original hardware.</div>
 <h2>Generated patches</h2>
-<p>Antarctica generates new FM patches from scratch on the fly.</p>
+<p>Antarctica generates new FM patches from scratch:</p>
 <ul>
 <li>When the track changes its sound at a decision point.</li>
-<li>At the next decision after you change <strong>Source</strong> or import a bank, if the currently playing patch is not of the new type.</li>
+<li>At the next decision after you change <strong>Source</strong> or import a bank, if the active patch is not of the new type.</li>
 </ul>
 <p>If you set the Generator of a track to FM, the track plays its last FM patch again, if that patch is compatible with the <strong>Source</strong> type. If not, the track makes a new patch.</p>
 <p>The conductor mood at the time of patch generation affects the patch sound:</p>
@@ -124,11 +124,14 @@
 <li><strong>Melodic</strong> moods give simple algorithms and whole-number frequency ratios. The sound is harmonic.</li>
 <li><strong>Dissonant</strong> moods give deeper algorithms, inharmonic ratios, more feedback, and sometimes fixed frequencies. The sound is inharmonic and metallic.</li>
 <li>A track that drones or swells gets slow attacks. A track that plays a sequence gets fast attacks.</li>
-<li>A track that plays a sequence may get a bell or mallet patch: Bell, Tubular Bell, Glockenspiel, Vibraphone, or Marimba. Melodic moods give more mallets. Dissonant moods give more bells.</li>
+<li>A track that plays a sequence may get a bell or mallet patch: Bell, Tubular Bell, Glockenspiel, Vibraphone, or Marimba. Melodic moods favor mallet sounds (marimba, vibraphone), while dissonant moods favor metallic bells.</li>
 </ul>
 <p>A bell or mallet patch rings for its full length when Envelope is Pluck. Gate and Long stop the ring at the end of the note, as a damper does. The next note stops the ring of the previous note. If the track drones or swells, the patch holds its sound and does not ring out.</p>
 <p>A generated patch fits the mood when it starts. If the mood changes later, the patch does not change until the track makes a new patch.</p>
-<p>Antarctica does not save generated patches. The seed controls patch generation, so the same seed and the same settings create the same patches again. To keep the currently playing patch from changing, set the track Generator to Manual.</p>
+<p>To keep the currently playing patch, use <a href="../tracks/index.html#lock-patch">Lock Patch</a>.</p>
+<h2>Patches in presets</h2>
+<p>Presets store the active patch for any track currently set to FM, as well as any track with <strong>Lock Patch</strong> enabled. A patch from the imported bank is saved as its patch number. A generated patch is saved as the full patch.</p>
+<p>When you load the preset, each of these tracks starts on its saved patch. A track with <strong>Lock Patch</strong> keeps the patch. A track without <strong>Lock Patch</strong> keeps the patch until a decision gives it a new one. Presets from before Lock Patch have no saved patches.</p>
 
     </main>
   </div>
