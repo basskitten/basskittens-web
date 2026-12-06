@@ -207,7 +207,7 @@ to view the section’s parameters in a larger format in the center of the windo
 </table>
 <p>Some parameters have no effect in some modes. Those controls will appear dimmed. For example, if Sequence Mode is Drone, the rest of the sequence parameters are disabled.</p>
 <h2>Source</h2>
-<p><strong>Generator</strong> selects the sound engine: Noise, Analog, Wavetable or FM.
+<p><strong>Generator</strong> selects the sound engine: Noise, Analog, Wavetable, FM or Physical.
 The four timbre parameters below <strong>Generator</strong> have different functions for each generator.</p>
 <h3>How the mood shapes the sound</h3>
 <p>At a decision point, a track can select new timbre values.
@@ -229,18 +229,18 @@ Each slot has the same rule for all generators:</p>
 </tr>
 <tr>
 <td>B</td>
-<td>Usually in the lower half: less crackle, consonant ratios, harmonic banks.</td>
-<td>Usually in the upper half: more crackle, inharmonic ratios and banks.</td>
+<td>Usually in the lower half: less crackle, consonant ratios, harmonic banks, damped materials.</td>
+<td>Usually in the upper half: more crackle, inharmonic ratios and banks, materials that ring longer.</td>
 </tr>
 <tr>
 <td>C</td>
 <td>Low values only.</td>
-<td>The values can be high: more FM, scan and feedback.</td>
+<td>The values can be high: more FM, scan and feedback, bar and bell structures.</td>
 </tr>
 <tr>
 <td>D</td>
 <td>Usually 0.</td>
-<td>Used more frequently, with larger values: more ring modulation and warp, faster FM envelopes.</td>
+<td>Used more frequently, with larger values: more ring modulation and warp, faster FM envelopes, hollower physical sounds.</td>
 </tr>
 </tbody>
 </table>
@@ -314,7 +314,7 @@ Each slot has the same rule for all generators:</p>
 </tr>
 <tr>
 <td>B: Table</td>
-<td>The bank. The lower half has harmonic banks: Classic, Formant, Organ, Pulse Sweep. The upper half has inharmonic banks: Stretched, Compressed, Bells, Clusters.</td>
+<td>The bank. The lower half has harmonic banks: Classic, Formant, Voice, Pulse Sweep. The upper half has inharmonic banks: Stretched, Compressed, Bells, Clusters.</td>
 </tr>
 <tr>
 <td>C: Scan</td>
@@ -351,6 +351,34 @@ Each slot has the same rule for all generators:</p>
 <tr>
 <td>D: EG Speed</td>
 <td>Makes the operator envelopes faster, up to eight times.</td>
+</tr>
+</tbody>
+</table>
+<h3>Physical</h3>
+<p>A physical model of a struck, bowed or blown body. An exciter sets twelve resonant modes in motion. In a sequence, each note is a strike, and a Pluck envelope lets the body ring out. In a drone or a swell, there are no notes, so a bow plays the body instead of a strike. The friction of the bow keeps the modes in motion, as on a real string, so the sound sustains with a steady pitch. A bowed bell often sings its hum note, an octave below the note.</p>
+<table>
+<thead>
+<tr>
+<th>Timbre</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: Exciter</td>
+<td>How the body is played. In a sequence: a hard strike (0), a softer mallet with breath (toward 0.5), breath only (1). In a drone or a swell: a heavy bow with more grit (0), a lighter bow with breath (toward 0.5), breath only (1).</td>
+</tr>
+<tr>
+<td>B: Material</td>
+<td>How long the body rings, and how fast its high modes stop. From damped wood (0) through metal to glass (1).</td>
+</tr>
+<tr>
+<td>C: Structure</td>
+<td>The spacing of the modes: string (harmonic) → stiff string → bar → bell (inharmonic).</td>
+</tr>
+<tr>
+<td>D: Position</td>
+<td>Where the strike or the bow touches the body. 0 is near the end: all of the modes, brighter. 1 is the middle: a hollow sound with fewer modes.</td>
 </tr>
 </tbody>
 </table>
@@ -409,11 +437,23 @@ Each slot has the same rule for all generators:</p>
 <tbody>
 <tr>
 <td>Mode</td>
-<td><strong>Drone</strong>: one long note with 2–3 slightly detuned voices. It moves to a new note only at a change. <strong>Sequence</strong>: a step sequence. <strong>Swell</strong>: slow notes at random times, one at a time, with long attack and release.</td>
+<td><strong>Drone</strong>: one long note with 2–3 slightly detuned voices. It moves to a new note only at a change. <strong>Sequence</strong>: a step sequence. <strong>Swell</strong>: slow notes at random times, one at a time, with long attack and release. <strong>Arp</strong>: an arpeggiator. It plays the notes of a chord, one note at each step. See <a href="#arp">Arp</a>.</td>
 </tr>
 <tr>
 <td>Sequence</td>
 <td>The type of pattern. See the table below.</td>
+</tr>
+<tr>
+<td>Arp Order</td>
+<td>The order of the chord notes in Arp mode. See <a href="#arp">Arp</a>.</td>
+</tr>
+<tr>
+<td>Arp Variation</td>
+<td>A change to the order in Arp mode. See <a href="#arp">Arp</a>.</td>
+</tr>
+<tr>
+<td>Arp Octaves</td>
+<td>The number of octaves the chord repeats in, from 1 to 4.</td>
 </tr>
 <tr>
 <td>Envelope</td>
@@ -433,7 +473,7 @@ Each slot has the same rule for all generators:</p>
 </tr>
 </tbody>
 </table>
-<p>Sequence, Envelope, Steps and Division have no effect in Drone and Swell. Pitch Range has no effect in Drone.</p>
+<p>Sequence, Envelope, Steps and Division have no effect in Drone and Swell. Pitch Range has no effect in Drone. Sequence, Steps and Pitch Range have no effect in Arp. The three Arp parameters have an effect only in Arp.</p>
 <h3>Sequence types</h3>
 <table>
 <thead>
@@ -486,11 +526,71 @@ Each slot has the same rule for all generators:</p>
 </tbody>
 </table>
 <p>In all types except the S&amp;H types, some steps in a pattern are rests. Busy moods give fewer rests. The first step always plays.</p>
+<h3>Arp</h3>
+<p>In Arp mode, the track makes a chord from the scale: a root note and the scale notes nearest to a third, a fifth and (sometimes) a seventh above it. Calm moods give more chords on the root of the scale and fewer seventh chords. The chord changes at some decision points. Every step plays a note: there are no rests. The first note of each cycle is accented.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up</td>
+<td>From the lowest note to the highest, then start again.</td>
+</tr>
+<tr>
+<td>Down</td>
+<td>From the highest note to the lowest, then start again.</td>
+</tr>
+<tr>
+<td>Up/Down</td>
+<td>Up, then down. The highest and lowest notes play one time each cycle.</td>
+</tr>
+<tr>
+<td>Outside-In</td>
+<td>Lowest, highest, second lowest, second highest, and so on to the middle.</td>
+</tr>
+<tr>
+<td>Random</td>
+<td>All the notes in a new random order for each cycle.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Variation</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight</td>
+<td>The order, with no change.</td>
+</tr>
+<tr>
+<td>Skip</td>
+<td>Each note, then the note two places after it (1-3, 2-4, 3-5…).</td>
+</tr>
+<tr>
+<td>Pedal</td>
+<td>The lowest note plays between all the other notes (1-2, 1-3, 1-4…).</td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>Each note plays two times.</td>
+</tr>
+</tbody>
+</table>
+<p>A change to Order, Variation or Octaves starts at the end of the current cycle. Envelope and Division have the same function as in Sequence mode.</p>
 <h3>Lock Notes</h3>
 <p>Select <strong>Lock Notes</strong> (at the right of the <strong>Sequence</strong> heading) to keep the notes of the track. These settings remain locked across decision points, manual strip clicks, and seed regenerations:</p>
 <ul>
 <li>The sequencer pattern: its notes, rests, and step lengths.</li>
 <li>The octave of the sequence.</li>
+<li>The chord of an arp.</li>
 <li>The note and octave of a drone.</li>
 </ul>
 <p>The other parameters that are set to <strong>Auto</strong> continue to change. A <strong>Mutating</strong> pattern also continues to change a little at the end of some cycles. To stop all changes on all tracks, use <a href="../conductor/index.html#hold">Hold</a>.</p>

@@ -80,7 +80,7 @@
     <main class="content">
       <h1>Conductor</h1>
 <figure class="shot">
-<img src="../../images/conductor.png" alt="The Conductor panel" width="650" height="446">
+<img src="../../images/conductor.png" alt="The Conductor panel" width="325">
 </figure>
 <p>The conductor sets the overall mood of the composition, but doesn't make any sound on its own. It chooses values for each of its three axes, then the tracks use these values to guide their own decisions. The conductor can also adjust the effects (see <a href="../effects/index.html#reverb">Motion</a>) and, if you let it, select the tuning.</p>
 <h2>The three axes</h2>
@@ -139,6 +139,17 @@
 </ul>
 <p>When you turn Chill Mode on, the axes glide to the calm half over a few seconds, so the sound does not jump.</p>
 <div class="note"><strong>Note</strong>Chill Mode is saved in presets and in your DAW project, and a DAW can automate it. While <strong>Hold</strong> is on, a change to Chill Mode has no effect until you release <strong>Hold</strong>.</div>
+<h2>Grid Mode</h2>
+<p>Click the <strong>Grid</strong> button (the grid symbol, next to the Chill Mode button) to put the notes on a rhythmic grid. In Grid Mode:</p>
+<ul>
+<li>Tracks select <strong>Sequence</strong> and <strong>Arp</strong> more frequently than Drone and Swell.</li>
+<li>Tracks select only straight note values for <strong>Step Division</strong>: 1/1, 1/2, 1/4, 1/8, or 1/16. There are no triplets, quintuplets, or 1/32 notes.</li>
+<li>Tracks select 4, 8, or 16 for <strong>Steps</strong>, and a mutating sequence does not change its length.</li>
+<li>An arp cycle is 4, 8, or 16 notes. If the chord pattern is shorter, it repeats from its first note. If it is longer, it stops at 16 notes.</li>
+<li>Every track LFO is synced to the tempo, also when <strong>Sync</strong> is off. Tracks select only straight LFO divisions, from 8 bars to 1/16.</li>
+</ul>
+<p>When you turn Grid Mode on, the steps and divisions that the tracks selected change to the nearest grid value immediately. The play modes change at the next decision of each track. A locked parameter keeps your value.</p>
+<div class="note"><strong>Note</strong>Grid Mode is saved in presets and in your DAW project, and a DAW can automate it. When you turn Grid Mode off, each LFO uses its own <strong>Sync</strong> setting again.</div>
 <h2>Tracks</h2>
 <p>The <strong>Tracks</strong> menu (1 to 8) sets how many tracks can play. For example, a value of 4 means that tracks 1–4 play and tracks 5–8 are silent.</p>
 <ul>
